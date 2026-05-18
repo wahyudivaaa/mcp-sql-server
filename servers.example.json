@@ -1,0 +1,43 @@
+﻿{
+  "servers": [
+    {
+      "alias": "Local SQL Server",
+      "description": "Local development SQL Server. Replace values with your own non-production credentials.",
+      "server": "localhost",
+      "default_database": "master",
+      "user": "readonly_user",
+      "password": "CHANGE_ME",
+      "allow_write": false,
+      "request_timeout_ms": 15000,
+      "connection_timeout_ms": 10000,
+      "lock_timeout_ms": 1000,
+      "query_governor_cost_limit": 30,
+      "read_uncommitted": false,
+      "options": {
+        "encrypt": false,
+        "trustServerCertificate": true
+      },
+      "database_permissions": {
+        "master": {
+          "allow_write": false
+        }
+      }
+    },
+    {
+      "alias": "Trusted Connection",
+      "description": "Example Windows authentication connection.",
+      "server": "localhost",
+      "default_database": "master",
+      "allow_write": false,
+      "request_timeout_ms": 15000,
+      "connection_timeout_ms": 10000,
+      "lock_timeout_ms": 1000,
+      "query_governor_cost_limit": 30,
+      "options": {
+        "encrypt": false,
+        "trustServerCertificate": true,
+        "trustedConnection": true
+      }
+    }
+  ]
+}
